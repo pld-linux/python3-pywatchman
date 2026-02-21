@@ -1,0 +1,11 @@
+test_big_string_lengths generate size overflow on 32-bit archs
+--- pywatchman-3.0.0/tests/tests.py.orig	2025-05-30 01:42:39.000000000 +0200
++++ pywatchman-3.0.0/tests/tests.py	2026-02-21 20:29:45.325490645 +0100
+@@ -424,6 +424,7 @@ class TestBSERDump(unittest.TestCase):
+         self.roundtrip(b"a" * ((1 << 24) + 0))
+         self.roundtrip(b"a" * ((1 << 24) + 1))
+ 
++    @unittest.skip
+     def test_big_string_lengths(self):
+         # These tests take a couple dozen seconds with the Python
+         # implementation of bser. Keep them in a separate test so we can run
